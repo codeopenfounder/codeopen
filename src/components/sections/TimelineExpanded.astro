@@ -1,0 +1,107 @@
+---
+const steps = [
+  {
+    num: '01',
+    color: '#2563EB',
+    title: 'Consulta inicial',
+    description: 'Entendemos tu negocio, tu audiencia, tu visión. Definimos juntos la estrategia, los objetivos y el alcance.',
+    deliverable: 'Entregable: Brief del proyecto',
+  },
+  {
+    num: '02',
+    color: '#8B5CF6',
+    title: 'Análisis y estrategia',
+    description: 'Definimos la arquitectura, elegimos el stack. Mapeamos flujos y establecemos métricas.',
+    deliverable: 'Entregable: Propuesta técnica y timeline',
+  },
+  {
+    num: '03',
+    color: '#06B6D4',
+    title: 'Diseño UX/UI',
+    description: 'Creamos wireframes y prototipos de alta fidelidad. Iteramos contigo antes de desarrollar.',
+    deliverable: 'Entregable: Prototipo interactivo',
+  },
+  {
+    num: '04',
+    color: '#2563EB',
+    title: 'Desarrollo',
+    description: 'Sprints de 2 semanas. Entregas parciales. Código limpio y documentado.',
+    deliverable: 'Entregable: Repositorio con CI/CD',
+  },
+  {
+    num: '05',
+    color: '#8B5CF6',
+    title: 'Testing y QA',
+    description: 'Pruebas unitarias, de integración y de carga. Nada sale sin validación.',
+    deliverable: 'Entregable: Reporte de QA completo',
+  },
+  {
+    num: '06',
+    color: '#06B6D4',
+    title: 'Lanzamiento y soporte',
+    description: 'Publicamos en producción. Monitoreo 24/7. Soporte técnico continuo.',
+    deliverable: 'Entregable: Proyecto en producción + soporte',
+  },
+];
+---
+
+<section id="timeline-expanded" class="relative py-12 md:py-[200px] px-6 md:px-20">
+  <div class="max-w-3xl mx-auto">
+    <div class="relative border-l-2 border-[#1E293B] pl-8 md:pl-12 flex flex-col gap-16">
+      {steps.map((step) => (
+        <div class="timeline-step relative">
+          {/* Dot on the timeline line */}
+          <div
+            class="absolute -left-[calc(2rem+5px)] md:-left-[calc(3rem+5px)] top-2 w-[10px] h-[10px] rounded-full"
+            style={`background-color: ${step.color}; box-shadow: 0 0 10px ${step.color}80;`}
+          />
+
+          <div class="flex flex-col gap-3">
+            {/* Step number */}
+            <span
+              class="font-display font-bold text-4xl leading-none"
+              style={`color: ${step.color};`}
+            >
+              {step.num}
+            </span>
+
+            {/* Title */}
+            <h3 class="font-display font-bold text-xl text-text">
+              {step.title}
+            </h3>
+
+            {/* Description */}
+            <p class="font-body text-text-dim text-sm leading-relaxed max-w-lg">
+              {step.description}
+            </p>
+
+            {/* Deliverable tag */}
+            <div class="flex flex-wrap gap-2 mt-1">
+              <span class="inline-flex items-center bg-surface-2 border border-edge rounded-full px-3 py-1 text-xs text-neon font-body">
+                {step.deliverable}
+              </span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap, ScrollTrigger } from '../../animations/gsap-init';
+
+  gsap.set('.timeline-step', { opacity: 0, x: -30 });
+  gsap.to('.timeline-step', {
+    opacity: 1,
+    x: 0,
+    duration: 0.6,
+    ease: 'power3.out',
+    stagger: 0.15,
+    scrollTrigger: {
+      trigger: '#timeline-expanded',
+      start: 'top 80%',
+      once: true,
+    },
+  });
+</script>

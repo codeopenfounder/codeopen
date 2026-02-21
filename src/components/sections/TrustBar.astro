@@ -1,0 +1,100 @@
+---
+const companies = [
+  'LogiTech Solutions', 'NeoFinance', 'SmartRetail', 'AutoScaleHQ',
+  'DataVault', 'GreenOps', 'PharmaNet', 'EduCloud',
+  'TechForge', 'BuilderPro', 'SkyRoute', 'MediaPulse',
+];
+
+/* Duplicate the list so the seamless loop has enough content */
+const doubledCompanies = [...companies, ...companies];
+---
+
+<section
+  class="relative border-y border-edge/30 py-16 px-6 md:px-20 overflow-hidden"
+  id="trust-bar"
+>
+  <div class="max-w-[1440px] mx-auto flex flex-col gap-10">
+    <p class="text-center text-text-dim text-sm font-body tracking-widest uppercase">
+      Empresas que ya confían en nosotros
+    </p>
+
+    <!-- Double marquee wrapper -->
+    <div class="flex flex-col gap-4">
+
+      <!-- Row 1 — moves right -->
+      <div class="marquee-container relative overflow-hidden">
+        <!-- Strong fade edges -->
+        <div class="pointer-events-none absolute left-0 top-0 bottom-0 w-32 md:w-48 z-10 bg-gradient-to-r from-void via-void/80 to-transparent"></div>
+        <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-32 md:w-48 z-10 bg-gradient-to-l from-void via-void/80 to-transparent"></div>
+
+        <div class="marquee-track-right flex items-center w-max">
+          {doubledCompanies.map((name) => (
+            <span class="marquee-item font-display text-text/20 text-lg md:text-xl font-bold whitespace-nowrap select-none tracking-wide">
+              {name}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- Row 2 — moves left -->
+      <div class="marquee-container relative overflow-hidden">
+        <div class="pointer-events-none absolute left-0 top-0 bottom-0 w-32 md:w-48 z-10 bg-gradient-to-r from-void via-void/80 to-transparent"></div>
+        <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-32 md:w-48 z-10 bg-gradient-to-l from-void via-void/80 to-transparent"></div>
+
+        <div class="marquee-track-left flex items-center w-max">
+          {[...doubledCompanies].reverse().map((name) => (
+            <span class="marquee-item font-display text-text/15 text-base md:text-lg font-semibold whitespace-nowrap select-none tracking-wide">
+              {name}
+            </span>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Bullet dot separator between items */
+  .marquee-item + .marquee-item::before {
+    content: '\2022';
+    margin: 0 1.25rem;
+    color: rgba(107, 122, 153, 0.35);
+    font-size: 0.6rem;
+    vertical-align: middle;
+  }
+
+  /* ---- Row 1: scroll right ---- */
+  .marquee-track-right {
+    animation: marquee-right 50s linear infinite;
+  }
+
+  @keyframes marquee-right {
+    0%   { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+  }
+
+  /* ---- Row 2: scroll left ---- */
+  .marquee-track-left {
+    animation: marquee-left 45s linear infinite;
+  }
+
+  @keyframes marquee-left {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Pause on hover for accessibility */
+  .marquee-container:hover .marquee-track-right,
+  .marquee-container:hover .marquee-track-left {
+    animation-play-state: paused;
+  }
+
+  /* Respect reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track-right,
+    .marquee-track-left {
+      animation: none;
+    }
+  }
+</style>

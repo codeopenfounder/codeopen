@@ -1,0 +1,165 @@
+---
+/**
+ * SolutionsGrid Section
+ * 6 solution cards with conic-border + glass-card, LED indicators, stagger reveal
+ */
+
+const solutions = [
+  {
+    icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" /></svg>`,
+    led: 'led-neon',
+    accent: 'neon',
+    title: 'Sitios Web Estratégicos',
+    description: 'Landing pages y sitios corporativos que convierten visitantes en clientes. Diseño, desarrollo y optimización.',
+    link: '/soluciones/sitios-web',
+  },
+  {
+    icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" /></svg>`,
+    led: 'led-electric',
+    accent: 'electric',
+    title: 'Apps Móviles',
+    description: 'Apps nativas y multiplataforma que tus usuarios amarán. iOS, Android y PWA.',
+    link: '/soluciones/apps-moviles',
+  },
+  {
+    icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25A2.25 2.25 0 015.25 3h13.5A2.25 2.25 0 0121 5.25z" /></svg>`,
+    led: 'led-neon',
+    accent: 'neon',
+    title: 'Apps de Escritorio',
+    description: 'Software de escritorio robusto y profesional. Windows, macOS y Linux con tecnologías modernas.',
+    link: '/soluciones/apps-escritorio',
+  },
+  {
+    icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125v-3.75m16.5 3.75v3.75c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125v-3.75" /></svg>`,
+    led: 'led-electric',
+    accent: 'electric',
+    title: 'Sistemas Internos',
+    description: 'ERPs, CRMs y herramientas a medida que automatizan tu operación y eliminan procesos manuales.',
+    link: '/soluciones/sistemas',
+  },
+  {
+    icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" /></svg>`,
+    led: 'led-warm',
+    accent: 'warm',
+    title: 'Integración con IA',
+    description: 'Chatbots, análisis predictivo y automatización inteligente. La IA al servicio de tu negocio.',
+    link: '/soluciones/inteligencia-artificial',
+  },
+  {
+    icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>`,
+    led: 'led-signal',
+    accent: 'signal',
+    title: 'Automatización',
+    description: 'Flujos de trabajo automatizados que eliminan tareas repetitivas y reducen errores humanos.',
+    link: '/soluciones/automatizacion',
+  },
+];
+
+const accentMap: Record<string, { text: string; border: string; bg: string; glow: string }> = {
+  neon:     { text: 'text-neon',     border: 'border-neon/20',     bg: 'bg-neon/10',     glow: 'rgba(0,229,255,0.15)' },
+  electric: { text: 'text-electric', border: 'border-electric/20', bg: 'bg-electric/10', glow: 'rgba(124,92,252,0.15)' },
+  signal:   { text: 'text-signal',   border: 'border-signal/20',   bg: 'bg-signal/10',   glow: 'rgba(34,212,107,0.15)' },
+  warm:     { text: 'text-warm',     border: 'border-warm/20',     bg: 'bg-warm/10',     glow: 'rgba(255,107,53,0.15)' },
+};
+---
+
+<section class="py-24 md:py-32 px-6 md:px-20 relative" id="solutions-grid">
+  <div class="max-w-[1440px] mx-auto flex flex-col items-center gap-16">
+
+    <!-- Header -->
+    <div class="flex flex-col items-center gap-5 text-center">
+      <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-neon/20 bg-neon/5 text-sm font-medium text-neon font-body">
+        <span class="led led-neon"></span>
+        Nuestras soluciones
+      </div>
+      <h2 class="section-title font-display font-bold text-3xl md:text-[44px] leading-tight text-text">
+        ¿Qué necesita tu negocio?
+      </h2>
+      <p class="text-text-dim text-lg max-w-2xl font-body leading-relaxed">
+        Cada solución está diseñada para resolver un reto específico de tu operación.
+      </p>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 w-full">
+      {solutions.map((sol) => {
+        const colors = accentMap[sol.accent];
+        return (
+          <div
+            class="solution-card conic-border glass-card group"
+            data-accent={sol.accent}
+          >
+            <div class="relative z-10 p-8 flex flex-col gap-5">
+              <!-- LED + Icon row -->
+              <div class="flex items-center gap-4">
+                <div class:list={[
+                  'w-12 h-12 rounded-xl flex items-center justify-center border',
+                  colors.border,
+                  colors.bg,
+                  colors.text,
+                ]}>
+                  <Fragment set:html={sol.icon} />
+                </div>
+                <span class:list={['led', sol.led]}></span>
+              </div>
+
+              <!-- Title -->
+              <h3 class="font-display font-bold text-xl text-text">{sol.title}</h3>
+
+              <!-- Description -->
+              <p class="text-text-dim text-sm leading-relaxed font-body">{sol.description}</p>
+
+              <!-- Link arrow -->
+              <a
+                href={sol.link}
+                class:list={[
+                  'inline-flex items-center gap-1.5 text-sm font-medium mt-auto transition-all duration-300',
+                  colors.text,
+                  'hover:gap-3',
+                ]}
+              >
+                Explorar
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap, ScrollTrigger } from '../../animations/gsap-init';
+
+  // Section title reveal
+  gsap.set('#solutions-grid .section-title', { opacity: 0, y: 30 });
+  gsap.to('#solutions-grid .section-title', {
+    opacity: 1,
+    y: 0,
+    scrollTrigger: {
+      trigger: '#solutions-grid',
+      start: 'top 85%',
+      toggleActions: 'play none none none',
+    },
+    duration: 0.8,
+    ease: 'power3.out',
+  });
+
+  // Cards stagger reveal from bottom
+  gsap.set('.solution-card', { opacity: 0, y: 60 });
+  gsap.to('.solution-card', {
+    opacity: 1,
+    y: 0,
+    scrollTrigger: {
+      trigger: '#solutions-grid',
+      start: 'top 80%',
+      toggleActions: 'play none none none',
+    },
+    stagger: 0.12,
+    duration: 0.7,
+    ease: 'power3.out',
+  });
+</script>

@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import Navbar from '../components/layout/Navbar.astro';
+import Footer from '../components/layout/Footer.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import StorySection from '../components/sections/StorySection.astro';
+import ValuesGrid from '../components/sections/ValuesGrid.astro';
+import NumbersSection from '../components/sections/NumbersSection.astro';
+import SectionCTA from '../components/sections/SectionCTA.astro';
+---
+
+<BaseLayout title="Nosotros — Code Open" description="Conoce al equipo detrás de Code Open: ingeniería digital con propósito.">
+  <Navbar currentPage="nosotros" />
+  <main>
+    <PageHero
+      badge="Quiénes somos"
+      title="Somos Code Open"
+      subtitle="Un equipo de ingenieros, diseñadores y estrategas que creen que la tecnología debe resolver problemas reales."
+    />
+    <StorySection
+      title="Nacimos para resolver un problema real"
+      description="Vimos cómo empresas con potencial enorme seguían atrapadas en procesos manuales, herramientas genéricas y soluciones que no escalaban. Decidimos cambiar eso. Code Open nació como un estudio de ingeniería digital enfocado en construir sistemas que realmente funcionen para cada negocio."
+      imagePosition="right"
+    />
+    <StorySection
+      title="Pensamiento de negocio + ejecución técnica"
+      description="No somos solo programadores. Entendemos modelos de negocio, métricas clave y flujos operativos. Cada solución que diseñamos empieza con una pregunta: ¿cómo esto va a impactar tu bottom line? Combinamos estrategia con ingeniería de alto nivel."
+      imagePosition="left"
+    />
+    <StorySection
+      title="Tecnología con propósito"
+      description="Usamos IA, automatización y arquitecturas modernas no porque estén de moda, sino porque resuelven problemas concretos. Cada decisión técnica está justificada por un objetivo de negocio. Sin over-engineering, sin desperdicio."
+      imagePosition="right"
+    />
+    <ValuesGrid />
+    <NumbersSection />
+    <SectionCTA
+      title="¿Listo para construir juntos?"
+      subtitle="Cuéntanos tu idea y encontremos la mejor forma de hacerla realidad."
+      buttonText="Iniciar conversación"
+      buttonHref="/contacto"
+    />
+  </main>
+  <Footer />
+</BaseLayout>

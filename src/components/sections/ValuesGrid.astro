@@ -1,0 +1,138 @@
+---
+const values = [
+  {
+    title: 'Transparencia',
+    description: 'Comunicación clara, reportes constantes y acceso total a tu proyecto.',
+    color: 'neon',
+    bgColor: 'rgba(0, 229, 255, 0.08)',
+    borderColor: 'rgba(0, 229, 255, 0.25)',
+    icon: 'eye',
+  },
+  {
+    title: 'Calidad',
+    description: 'Código limpio, testing riguroso y estándares de producción en cada entrega.',
+    color: 'electric',
+    bgColor: 'rgba(124, 92, 252, 0.08)',
+    borderColor: 'rgba(124, 92, 252, 0.25)',
+    icon: 'shield',
+  },
+  {
+    title: 'Innovación',
+    description: 'Exploramos constantemente nuevas tecnologías para darte ventaja competitiva.',
+    color: 'warm',
+    bgColor: 'rgba(255, 107, 53, 0.08)',
+    borderColor: 'rgba(255, 107, 53, 0.25)',
+    icon: 'lightbulb',
+  },
+  {
+    title: 'Compromiso',
+    description: 'Tu éxito es nuestro éxito. Nos involucramos como si fuera nuestro propio negocio.',
+    color: 'signal',
+    bgColor: 'rgba(34, 212, 107, 0.08)',
+    borderColor: 'rgba(34, 212, 107, 0.25)',
+    icon: 'heart',
+  },
+];
+---
+
+<section id="values-section" class="py-24 md:py-32 px-6 md:px-20 relative">
+  <!-- Section header -->
+  <div class="text-center mb-16">
+    <h2 class="values-header font-display font-extrabold text-3xl md:text-5xl text-text mb-4">
+      Nuestros valores
+    </h2>
+    <p class="values-header font-body text-text-dim text-lg max-w-xl mx-auto">
+      Los principios que guían cada decisión y cada línea de código.
+    </p>
+  </div>
+
+  <!-- Values grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
+    {values.map((value) => (
+      <div
+        class="value-card bg-[#12121A] border border-[#1E293B] rounded-2xl p-8 flex flex-col items-center gap-4 text-center transition-all duration-300 hover:border-edge hover:-translate-y-1"
+      >
+        <!-- Icon circle -->
+        <div
+          class="w-12 h-12 rounded-full flex items-center justify-center"
+          style={`background: ${value.bgColor}; border: 1px solid ${value.borderColor};`}
+        >
+          {value.icon === 'eye' && (
+            <svg class="w-5 h-5" style="color: var(--color-neon);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          )}
+          {value.icon === 'shield' && (
+            <svg class="w-5 h-5" style="color: var(--color-electric);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <polyline points="9 12 11 14 15 10" />
+            </svg>
+          )}
+          {value.icon === 'lightbulb' && (
+            <svg class="w-5 h-5" style="color: var(--color-warm);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18h6" />
+              <path d="M10 22h4" />
+              <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" />
+            </svg>
+          )}
+          {value.icon === 'heart' && (
+            <svg class="w-5 h-5" style="color: var(--color-signal);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+          )}
+        </div>
+
+        <!-- Title -->
+        <h3 class="font-display font-bold text-lg text-text">
+          {value.title}
+        </h3>
+
+        <!-- Description -->
+        <p class="font-body text-text-dim text-sm leading-relaxed">
+          {value.description}
+        </p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  import { gsap, ScrollTrigger } from '../../animations/gsap-init';
+
+  const section = document.querySelector('#values-section');
+  if (section) {
+    // Header animation
+    const headers = section.querySelectorAll('.values-header');
+    gsap.set(headers, { opacity: 0, y: 30 });
+    gsap.to(headers, {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
+      ease: 'power3.out',
+      stagger: 0.1,
+      scrollTrigger: {
+        trigger: '#values-section',
+        start: 'top 85%',
+        toggleActions: 'play none none none',
+      },
+    });
+
+    // Card stagger reveal
+    const cards = section.querySelectorAll('.value-card');
+    gsap.set(cards, { opacity: 0, y: 50, scale: 0.95 });
+    gsap.to(cards, {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      duration: 0.7,
+      ease: 'power3.out',
+      stagger: 0.12,
+      scrollTrigger: {
+        trigger: '#values-section',
+        start: 'top 75%',
+        toggleActions: 'play none none none',
+      },
+    });
+  }
+</script>

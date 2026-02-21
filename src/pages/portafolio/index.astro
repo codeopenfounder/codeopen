@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import Navbar from '../../components/layout/Navbar.astro';
+import Footer from '../../components/layout/Footer.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import { projects } from '../../lib/data/projects';
+---
+
+<BaseLayout title="Portafolio — Code Open" description="Proyectos reales, resultados medibles.">
+  <Navbar currentPage="proyectos" />
+  <main>
+    <PageHero
+      badge="Portafolio"
+      title="Nuestros proyectos"
+      subtitle="Cada proyecto es una historia de transformación."
+    />
+
+    <!-- Filter Pills -->
+    <div class="flex flex-wrap justify-center gap-3 px-6 md:px-20 pb-8" id="portfolio-filters">
+      <!-- Rendered as buttons, filtering done with simple JS -->
+      {['Todos', 'Sistema Web', 'App Móvil', 'App Escritorio', 'Landing Page', 'IA'].map((cat, i) => (
+        <button
+          class:list={[
+            'portfolio-filter px-5 py-2 rounded-full text-sm font-medium font-body transition-all duration-300',
+            i === 0
+              ? 'bg-gradient-to-r from-[#2563EB] to-[#8B5CF6] text-white'
+              : 'bg-transparent border border-edge text-text-dim hover:border-neon hover:text-text',
+          ]}
+          data-filter={cat === 'Todos' ? 'all' : cat}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <!-- Projects Grid -->
+    <section class="px-6 md:px-20 pb-20">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto" id="portfolio-grid">
+        {projects.map((project) => (
+          <a
+            href={`/portafolio/${project.slug}`}
+            class="portfolio-card group flex flex-col glass-card overflow-hidden"
+            data-category={project.category}
+          >
+            <div class:list={['h-[200px] bg-gradient-to-br transition-transform duration-500 group-hover:scale-105', project.gradient]} />
+            <div class="p-6 flex flex-col gap-3">
+              <div class="flex flex-wrap gap-2">
+                {project.tags.map((tag) => (
+                  <span class:list={['text-xs font-medium px-3 py-1 rounded-full', project.tagColor]}>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <h3 class="font-display font-bold text-xl text-text group-hover:text-neon transition-colors">
+                {project.title}
+              </h3>
+              <p class="text-text-dim text-sm leading-relaxed">{project.description}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<script>
+  import { gsap, ScrollTrigger } from '../../animations/gsap-init';
+
+  // Filter functionality
+  document.querySelectorAll('.portfolio-filter').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = (btn as HTMLElement).dataset.filter || 'all';
+
+      // Update active states
+      document.querySelectorAll('.portfolio-filter').forEach((b) => {
+        b.className = b.className.replace(/bg-gradient-to-r from-\[#2563EB\] to-\[#8B5CF6\] text-white/, 'bg-transparent border border-edge text-text-dim hover:border-neon hover:text-text');
+      });
+      btn.className = btn.className.replace(/bg-transparent border border-edge text-text-dim hover:border-neon hover:text-text/, 'bg-gradient-to-r from-[#2563EB] to-[#8B5CF6] text-white');
+
+      // Filter cards
+      document.querySelectorAll('.portfolio-card').forEach((card) => {
+        const el = card as HTMLElement;
+        if (filter === 'all' || el.dataset.category === filter) {
+          el.style.display = '';
+        } else {
+          el.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Stagger reveal
+  gsap.set('.portfolio-card', { opacity: 0, y: 40 });
+  gsap.to('.portfolio-card', {
+    opacity: 1, y: 0,
+    scrollTrigger: { trigger: '#portfolio-grid', start: 'top 85%', toggleActions: 'play none none none' },
+    stagger: 0.1, duration: 0.6, ease: 'power3.out',
+  });
+</script>

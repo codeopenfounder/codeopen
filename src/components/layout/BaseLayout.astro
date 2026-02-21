@@ -1,0 +1,66 @@
+---
+import '../../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Code Open — Ingeniería Digital para Empresas que Quieren Escalar',
+  description = 'Fábrica de software: sitios web, apps móviles, automatización e inteligencia artificial. Soluciones digitales que escalan tu negocio.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+
+    <!-- Fonts: Space Grotesk (display, local) + Outfit (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] z-[100] gradient-neon-animated" style="width: 0%; box-shadow: 0 0 12px rgba(0, 229, 255, 0.5);"></div>
+
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
+        <slot />
+      </div>
+    </div>
+
+    <script>
+      import { initSmoothScroll } from '../../animations/gsap-init';
+      import { gsap, ScrollTrigger } from '../../animations/gsap-init';
+
+      initSmoothScroll();
+
+      // Ensure ScrollTrigger recalculates after all section scripts + Lenis init
+      window.addEventListener('load', () => {
+        ScrollTrigger.refresh();
+      });
+
+      gsap.to('#scroll-progress', {
+        width: '100%',
+        ease: 'none',
+        scrollTrigger: {
+          trigger: document.body,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.3,
+        },
+      });
+    </script>
+  </body>
+</html>

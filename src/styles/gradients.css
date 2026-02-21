@@ -1,0 +1,118 @@
+/* ============================================
+   Animated Gradient Utilities (CSS @property)
+   ============================================ */
+
+@property --gradient-angle {
+  syntax: '<angle>';
+  initial-value: 135deg;
+  inherits: false;
+}
+
+@property --gradient-pos {
+  syntax: '<percentage>';
+  initial-value: 0%;
+  inherits: false;
+}
+
+/* Rotating gradient for CTA buttons and logo */
+.gradient-primary {
+  background: linear-gradient(var(--gradient-angle), #2563EB, #8B5CF6);
+}
+
+.gradient-primary-animated {
+  background: linear-gradient(var(--gradient-angle), #2563EB, #8B5CF6);
+  animation: gradient-rotate 4s linear infinite;
+}
+
+.gradient-tricolor {
+  background: linear-gradient(135deg, #2563EB, #8B5CF6, #06B6D4);
+}
+
+.gradient-tricolor-animated {
+  background: linear-gradient(var(--gradient-angle), #2563EB, #8B5CF6, #06B6D4);
+  animation: gradient-rotate 6s linear infinite;
+}
+
+@keyframes gradient-rotate {
+  to {
+    --gradient-angle: 495deg;
+  }
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #F8FAFC, #94A3B8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-primary {
+  background: linear-gradient(135deg, #2563EB, #8B5CF6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-tricolor {
+  background: linear-gradient(135deg, #2563EB, #8B5CF6, #06B6D4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow effects */
+.glow-primary {
+  box-shadow: 0 0 20px rgba(37, 99, 235, 0.3), 0 0 40px rgba(37, 99, 235, 0.1);
+}
+
+.glow-violet {
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.3), 0 0 40px rgba(139, 92, 246, 0.1);
+}
+
+.glow-btn {
+  box-shadow: 0 4px 24px rgba(37, 99, 235, 0.4);
+  transition: box-shadow 0.3s ease;
+}
+
+.glow-btn:hover {
+  box-shadow: 0 8px 32px rgba(37, 99, 235, 0.6), 0 0 60px rgba(139, 92, 246, 0.2);
+}
+
+/* Pulse glow animation */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Scan line effect */
+@keyframes scan-line {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.scan-line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.1), transparent);
+  animation: scan-line 3s ease-in-out infinite;
+  pointer-events: none;
+}

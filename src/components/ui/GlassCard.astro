@@ -1,0 +1,19 @@
+---
+interface Props {
+  hoverColor?: 'primary' | 'violet' | 'cyan';
+  class?: string;
+  padding?: string;
+}
+
+const { hoverColor = 'primary', class: className = '', padding = 'p-8' } = Astro.props;
+
+const hoverClasses = {
+  primary: 'glass-card',
+  violet: 'glass-card glass-card-violet',
+  cyan: 'glass-card glass-card-cyan',
+};
+---
+
+<div class:list={[hoverClasses[hoverColor], padding, className]}>
+  <slot />
+</div>

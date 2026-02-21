@@ -1,0 +1,240 @@
+---
+/**
+ * HowWeWork Section - "Assembly Pipeline"
+ * Star section: 4 steps with scan-line effect, progress bar scrub, step connectors
+ */
+
+const steps = [
+  {
+    num: '01',
+    accent: 'neon',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>`,
+    title: 'Descubrimiento',
+    description: 'Entendemos tu negocio, retos y objetivos. Definimos alcance y arquitectura.',
+  },
+  {
+    num: '02',
+    accent: 'electric',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42" /></svg>`,
+    title: 'Diseño & Prototipo',
+    description: 'Wireframes y prototipos interactivos. Validamos antes de construir.',
+  },
+  {
+    num: '03',
+    accent: 'warm',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" /></svg>`,
+    title: 'Desarrollo',
+    description: 'Sprints de 2 semanas. Entregas parciales, feedback continuo.',
+  },
+  {
+    num: '04',
+    accent: 'signal',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" /></svg>`,
+    title: 'Lanzamiento & Escala',
+    description: 'Desplegamos, monitoreamos y optimizamos.',
+  },
+];
+
+/* Color mapping per accent */
+const colorMap: Record<string, {
+  led: string;
+  textClass: string;
+  gradientFrom: string;
+  gradientTo: string;
+  iconBg: string;
+  iconBorder: string;
+  scanColor: string;
+}> = {
+  neon: {
+    led: 'led-neon',
+    textClass: 'text-neon',
+    gradientFrom: '#00E5FF',
+    gradientTo: '#7C5CFC',
+    iconBg: 'bg-neon/10',
+    iconBorder: 'border-neon/20',
+    scanColor: 'var(--color-neon)',
+  },
+  electric: {
+    led: 'led-electric',
+    textClass: 'text-electric',
+    gradientFrom: '#7C5CFC',
+    gradientTo: '#00E5FF',
+    iconBg: 'bg-electric/10',
+    iconBorder: 'border-electric/20',
+    scanColor: 'var(--color-electric)',
+  },
+  warm: {
+    led: 'led-warm',
+    textClass: 'text-warm',
+    gradientFrom: '#FF6B35',
+    gradientTo: '#FF8F65',
+    iconBg: 'bg-warm/10',
+    iconBorder: 'border-warm/20',
+    scanColor: 'var(--color-warm)',
+  },
+  signal: {
+    led: 'led-signal',
+    textClass: 'text-signal',
+    gradientFrom: '#22D46B',
+    gradientTo: '#00E5FF',
+    iconBg: 'bg-signal/10',
+    iconBorder: 'border-signal/20',
+    scanColor: 'var(--color-signal)',
+  },
+};
+---
+
+<section class="py-24 md:py-32 px-6 md:px-20 relative" id="how-we-work">
+  <div class="max-w-[1440px] mx-auto flex flex-col items-center gap-14">
+
+    <!-- Header -->
+    <div class="flex flex-col items-center gap-5 text-center">
+      <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-electric/20 bg-electric/5 text-sm font-medium text-electric font-body">
+        <span class="led led-neon"></span>
+        Nuestro proceso
+      </div>
+      <h2 class="section-title font-display font-bold text-3xl md:text-[44px] leading-tight text-text">
+        De la idea al sistema en producción
+      </h2>
+      <p class="text-text-dim text-lg max-w-2xl font-body leading-relaxed">
+        Un pipeline claro, transparente y enfocado en resultados.
+      </p>
+    </div>
+
+    <!-- Progress bar (scroll scrub) -->
+    <div class="w-full max-w-4xl h-1 bg-edge/30 rounded-full overflow-hidden">
+      <div
+        id="process-progress"
+        class="h-full rounded-full"
+        style="width: 0%; background: linear-gradient(90deg, var(--color-neon), var(--color-electric), var(--color-warm), var(--color-signal));"
+      ></div>
+    </div>
+
+    <!-- Steps grid -->
+    <div class="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
+      {steps.map((step, i) => {
+        const colors = colorMap[step.accent];
+        return (
+          <div class="process-step relative glass-card overflow-hidden" data-step={step.num}>
+            <!-- Scan line effect -->
+            <div class="scan-line absolute top-0 left-0 w-full h-[2px] opacity-0 pointer-events-none z-20"
+              style={`background: linear-gradient(90deg, transparent, ${colors.scanColor}, transparent);`}
+            ></div>
+
+            <div class="relative z-10 p-8 flex flex-col gap-5">
+              <!-- Large step number with gradient text -->
+              <span
+                class="font-display font-extrabold text-6xl leading-none opacity-90"
+                style={`background: linear-gradient(135deg, ${colors.gradientFrom}, ${colors.gradientTo}); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;`}
+              >
+                {step.num}
+              </span>
+
+              <!-- Icon -->
+              <div class:list={[
+                'w-11 h-11 rounded-xl flex items-center justify-center border',
+                colors.iconBorder,
+                colors.iconBg,
+                colors.textClass,
+              ]}>
+                <Fragment set:html={step.icon} />
+              </div>
+
+              <!-- Title -->
+              <h3 class="font-display font-bold text-lg text-text">{step.title}</h3>
+
+              <!-- Description -->
+              <p class="text-text-dim text-sm leading-relaxed font-body">{step.description}</p>
+
+              <!-- LED indicator -->
+              <span class:list={['led', colors.led, 'mt-1']}></span>
+            </div>
+
+            <!-- Step connector arrow (not on last, hidden below lg) -->
+            {i < steps.length - 1 && (
+              <div class="step-connector hidden lg:flex absolute -right-[18px] top-1/2 -translate-y-1/2 z-30 w-9 h-9 items-center justify-center">
+                <svg class="w-5 h-5 text-edge" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap, ScrollTrigger } from '../../animations/gsap-init';
+
+  // Steps stagger entrance with section trigger
+  gsap.set('.process-step', { opacity: 0, y: 40, scale: 0.9 });
+  gsap.to('.process-step', {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    scrollTrigger: {
+      trigger: '#how-we-work',
+      start: 'top 80%',
+      toggleActions: 'play none none none',
+    },
+    stagger: 0.15,
+    duration: 0.7,
+    ease: 'back.out(1.2)',
+    onComplete() {
+      // Scan line sweep after all steps are visible
+      document.querySelectorAll('.process-step').forEach((el) => {
+        const scanLine = el.querySelector('.scan-line') as HTMLElement | null;
+        if (scanLine) {
+          const tl = gsap.timeline();
+          tl.to(scanLine, { opacity: 0.9, duration: 0.1 })
+            .to(scanLine, { y: el.clientHeight, duration: 0.5, ease: 'power2.inOut' })
+            .to(scanLine, { opacity: 0, duration: 0.2 });
+        }
+      });
+    },
+  });
+
+  // Progress bar fills with scrub tied to section
+  gsap.to('#process-progress', {
+    width: '100%',
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '#how-we-work',
+      start: 'top 60%',
+      end: 'bottom 40%',
+      scrub: 0.5,
+    },
+  });
+
+  // Step connectors fade in with stagger
+  gsap.set('.step-connector', { opacity: 0, x: -10 });
+  gsap.to('.step-connector', {
+    opacity: 1,
+    x: 0,
+    scrollTrigger: {
+      trigger: '#how-we-work',
+      start: 'top 70%',
+      toggleActions: 'play none none none',
+    },
+    stagger: 0.2,
+    duration: 0.5,
+    delay: 0.8,
+    ease: 'power3.out',
+  });
+
+  // Section title reveal
+  gsap.set('#how-we-work .section-title', { opacity: 0, y: 30 });
+  gsap.to('#how-we-work .section-title', {
+    opacity: 1,
+    y: 0,
+    scrollTrigger: {
+      trigger: '#how-we-work',
+      start: 'top 85%',
+      toggleActions: 'play none none none',
+    },
+    duration: 0.8,
+    ease: 'power3.out',
+  });
+</script>

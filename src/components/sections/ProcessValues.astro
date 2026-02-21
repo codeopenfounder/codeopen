@@ -1,0 +1,51 @@
+---
+const values = [
+  {
+    title: 'Comunicación constante',
+    description: 'Reuniones semanales, canal directo y reportes de avance.',
+  },
+  {
+    title: 'Entregas iterativas',
+    description: 'Ves avances reales cada 2 semanas, no solo al final.',
+  },
+  {
+    title: 'Código tuyo, siempre',
+    description: 'Repositorio privado, documentación completa y transferencia total.',
+  },
+];
+---
+
+<section id="process-values" class="py-20 md:py-[80px] px-6 md:px-20">
+  <div class="max-w-[1200px] mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+      {values.map((value) => (
+        <div class="process-value-card bg-[#12121A] border border-[#1E293B] rounded-2xl p-8 flex flex-col items-center gap-3 text-center">
+          <h3 class="font-display font-bold text-lg text-text">
+            {value.title}
+          </h3>
+          <p class="font-body text-text-dim text-sm leading-relaxed">
+            {value.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap, ScrollTrigger } from '../../animations/gsap-init';
+
+  gsap.set('.process-value-card', { opacity: 0, y: 30 });
+  gsap.to('.process-value-card', {
+    opacity: 1,
+    y: 0,
+    duration: 0.6,
+    ease: 'power3.out',
+    stagger: 0.12,
+    scrollTrigger: {
+      trigger: '#process-values',
+      start: 'top 80%',
+      once: true,
+    },
+  });
+</script>

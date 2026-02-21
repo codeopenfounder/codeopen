@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import Navbar from '../../components/layout/Navbar.astro';
+import Footer from '../../components/layout/Footer.astro';
+import Breadcrumb from '../../components/ui/Breadcrumb.astro';
+import SolutionHero from '../../components/sections/SolutionHero.astro';
+import FeaturesGrid from '../../components/sections/FeaturesGrid.astro';
+import FAQSection from '../../components/sections/FAQSection.astro';
+import SectionCTA from '../../components/sections/SectionCTA.astro';
+import { solutions } from '../../lib/data/solutions';
+import type { Solution } from '../../lib/data/solutions';
+
+export function getStaticPaths() {
+  return solutions.map((sol) => ({
+    params: { slug: sol.slug },
+    props: { solution: sol },
+  }));
+}
+
+const { solution } = Astro.props as { solution: Solution };
+---
+
+<BaseLayout title={`${solution.title} — Code Open`} description={solution.heroDescription}>
+  <Navbar currentPage="soluciones" />
+  <main>
+    <Breadcrumb items={[
+      { label: 'Home', href: '/' },
+      { label: 'Soluciones', href: '/soluciones' },
+      { label: solution.title },
+    ]} />
+    <SolutionHero
+      title={solution.heroTitle}
+      description={solution.heroDescription}
+      accent={solution.accent}
+    />
+    <FeaturesGrid
+      title={solution.featuresTitle}
+      features={solution.features}
+    />
+    <FAQSection faqs={solution.faqs} />
+    <SectionCTA
+      title={solution.ctaTitle}
+      buttonText="Cotizar ahora"
+      buttonHref="/cotizar"
+    />
+  </main>
+  <Footer />
+</BaseLayout>

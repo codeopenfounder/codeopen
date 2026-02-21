@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import Navbar from '../components/layout/Navbar.astro';
+import Footer from '../components/layout/Footer.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import TimelineExpanded from '../components/sections/TimelineExpanded.astro';
+import ProcessValues from '../components/sections/ProcessValues.astro';
+import SectionCTA from '../components/sections/SectionCTA.astro';
+---
+
+<BaseLayout title="Proceso — Code Open" description="Conoce nuestro proceso de desarrollo: desde el descubrimiento hasta el lanzamiento.">
+  <Navbar currentPage="process" />
+  <main>
+    <PageHero
+      badge="Nuestro proceso"
+      title="Así construimos tu solución"
+      subtitle="Un proceso claro, transparente y enfocado en resultados."
+    />
+    <TimelineExpanded />
+    <ProcessValues />
+    <SectionCTA
+      title="¿Listo para empezar?"
+      subtitle="Cuéntanos tu idea y la convertimos en realidad."
+      buttonText="Empezar mi proyecto"
+      buttonHref="/cotizar"
+    />
+  </main>
+  <Footer />
+</BaseLayout>

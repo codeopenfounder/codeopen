@@ -1,0 +1,89 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  accent: 'neon' | 'electric' | 'warm' | 'signal';
+}
+
+const { title, description, accent } = Astro.props;
+
+const gradientMap: Record<string, string> = {
+  neon: 'linear-gradient(135deg, rgba(0,229,255,0.15), rgba(0,229,255,0.03))',
+  electric: 'linear-gradient(135deg, rgba(124,92,252,0.15), rgba(124,92,252,0.03))',
+  warm: 'linear-gradient(135deg, rgba(255,107,53,0.15), rgba(255,107,53,0.03))',
+  signal: 'linear-gradient(135deg, rgba(34,212,107,0.15), rgba(34,212,107,0.03))',
+};
+
+const borderColorMap: Record<string, string> = {
+  neon: 'border-neon/20',
+  electric: 'border-electric/20',
+  warm: 'border-warm/20',
+  signal: 'border-signal/20',
+};
+---
+
+<section class="relative w-full py-16 md:py-20 px-6 md:px-20 overflow-hidden" id="solution-hero">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12 md:gap-16">
+
+    <!-- Left column -->
+    <div class="solution-hero-left flex-1 flex flex-col">
+      <h1 class="font-display font-bold text-3xl md:text-[52px] md:leading-[1.1] text-text">
+        {title}
+      </h1>
+      <p class="font-body text-text-dim text-lg leading-relaxed mt-6">
+        {description}
+      </p>
+      <a
+        href="/cotizar"
+        class="mt-8 inline-flex items-center gap-2 rounded-xl px-8 py-4 font-semibold text-white shadow-lg hover:scale-105 transition-transform duration-300 w-fit"
+        style="background: linear-gradient(135deg, #2563EB, #8B5CF6);"
+      >
+        Solicitar cotización
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Right column -->
+    <div
+      class:list={[
+        'solution-hero-right hidden md:block w-[500px] h-[360px] rounded-2xl border',
+        borderColorMap[accent],
+      ]}
+      style={`background: ${gradientMap[accent]};`}
+    >
+      <!-- Decorative gradient placeholder -->
+      <div class="w-full h-full rounded-2xl flex items-center justify-center opacity-30">
+        <svg class="w-24 h-24 text-text-dim" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="0.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+        </svg>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  import { gsap, ScrollTrigger } from '../../animations/gsap-init';
+
+  // Left column slides from left
+  gsap.set('.solution-hero-left', { opacity: 0, x: -40 });
+  gsap.to('.solution-hero-left', {
+    opacity: 1,
+    x: 0,
+    duration: 0.8,
+    ease: 'power3.out',
+    delay: 0.15,
+  });
+
+  // Right column fades in
+  gsap.set('.solution-hero-right', { opacity: 0, scale: 0.95 });
+  gsap.to('.solution-hero-right', {
+    opacity: 1,
+    scale: 1,
+    duration: 0.9,
+    ease: 'power3.out',
+    delay: 0.3,
+  });
+</script>

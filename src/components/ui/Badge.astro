@@ -1,0 +1,18 @@
+---
+interface Props {
+  color?: 'primary' | 'violet' | 'cyan';
+  class?: string;
+}
+
+const { color = 'primary', class: className = '' } = Astro.props;
+
+const colorClasses = {
+  primary: 'bg-primary/10 border-primary/25 text-primary',
+  violet: 'bg-violet/10 border-violet/25 text-violet',
+  cyan: 'bg-cyan/10 border-cyan/25 text-cyan',
+};
+---
+
+<div class:list={['inline-flex items-center gap-2 px-5 py-2 rounded-full border text-sm font-medium', colorClasses[color], className]}>
+  <slot />
+</div>

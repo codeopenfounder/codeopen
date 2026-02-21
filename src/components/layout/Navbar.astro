@@ -1,0 +1,153 @@
+---
+interface Props {
+  currentPage?: string;
+}
+
+const { currentPage = '' } = Astro.props;
+
+const links = [
+  { label: 'Soluciones', href: '/soluciones', id: 'solutions' },
+  { label: 'Proyectos', href: '/portafolio', id: 'projects' },
+  { label: 'Proceso', href: '/proceso', id: 'process' },
+  { label: 'Nosotros', href: '/nosotros', id: 'about' },
+  { label: 'Blog', href: '/blog', id: 'blog' },
+];
+---
+
+<header id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+  <nav class="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 h-20 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-3 group">
+      <div class="relative w-10 h-10 rounded-xl border border-edge flex items-center justify-center overflow-hidden group-hover:border-neon/40 transition-all duration-300">
+        <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 gradient-neon" style="filter: blur(12px);"></div>
+        <span class="relative font-display font-bold text-lg text-neon">&lt;/&gt;</span>
+      </div>
+      <span class="font-display font-bold text-xl text-text tracking-tight">Code Open</span>
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <div class="hidden md:flex items-center gap-8">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class:list={[
+            'nav-link relative font-body text-sm font-medium transition-colors duration-300 py-2',
+            currentPage === link.id ? 'text-neon' : 'text-text-dim hover:text-text',
+          ]}
+        >
+          {link.label}
+          <span class:list={[
+            'nav-underline absolute bottom-0 left-0 h-[2px] bg-neon rounded-full',
+            currentPage === link.id ? 'w-full' : 'w-0',
+          ]} style="box-shadow: 0 0 8px rgba(0, 229, 255, 0.5);"></span>
+        </a>
+      ))}
+    </div>
+
+    <!-- CTA + Mobile Toggle -->
+    <div class="flex items-center gap-4">
+      <a
+        href="/cotizar"
+        class="hidden md:inline-flex items-center gap-2 px-6 py-2.5 rounded-xl font-body font-semibold text-sm text-white btn-warm"
+      >
+        Hablemos
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+      </a>
+
+      <!-- Mobile hamburger -->
+      <button id="mobile-toggle" class="md:hidden flex flex-col gap-1.5 w-8 h-8 items-center justify-center" aria-label="Menú">
+        <span class="hamburger-line w-6 h-[2px] bg-text-dim transition-all duration-300 origin-center"></span>
+        <span class="hamburger-line w-4 h-[2px] bg-text-dim transition-all duration-300"></span>
+        <span class="hamburger-line w-6 h-[2px] bg-text-dim transition-all duration-300 origin-center"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Scroll border reveal -->
+  <div id="nav-border" class="absolute bottom-0 left-0 right-0 h-[1px] opacity-0 transition-opacity duration-500">
+    <div class="h-full gradient-neon" style="box-shadow: 0 0 8px rgba(0, 229, 255, 0.3);"></div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="md:hidden fixed inset-0 top-20 bg-void/95 backdrop-blur-xl z-40 translate-x-full transition-transform duration-500 ease-out">
+    <div class="flex flex-col items-center justify-center h-full gap-8">
+      {links.map((link, i) => (
+        <a
+          href={link.href}
+          class="mobile-link font-display font-bold text-3xl text-text-dim hover:text-text transition-colors duration-300 opacity-0"
+          style={`transition-delay: ${i * 60}ms;`}
+        >
+          {link.label}
+        </a>
+      ))}
+      <a href="/cotizar" class="mobile-link mt-4 px-8 py-4 rounded-xl font-body font-bold text-lg text-white btn-warm opacity-0">
+        Iniciar Proyecto
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  import { gsap } from '../../animations/gsap-init';
+
+  const nav = document.getElementById('main-nav');
+  const navBorder = document.getElementById('nav-border');
+  const toggle = document.getElementById('mobile-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const lines = document.querySelectorAll('.hamburger-line');
+  const mobileLinks = document.querySelectorAll('.mobile-link');
+  let isOpen = false;
+
+  // Navbar entrance
+  gsap.from(nav, { y: -20, opacity: 0, duration: 0.6, delay: 0.1, ease: 'power3.out' });
+
+  // Nav link hover underline
+  document.querySelectorAll('.nav-link').forEach((link) => {
+    const underline = link.querySelector('.nav-underline');
+    if (!underline || underline.classList.contains('w-full')) return;
+    link.addEventListener('mouseenter', () => {
+      gsap.to(underline, { width: '100%', duration: 0.3, ease: 'power2.out' });
+    });
+    link.addEventListener('mouseleave', () => {
+      gsap.to(underline, { width: '0%', duration: 0.2, ease: 'power2.in' });
+    });
+  });
+
+  // Scroll: glass background + border
+  window.addEventListener('scroll', () => {
+    if (!nav || !navBorder) return;
+    if (window.scrollY > 50) {
+      nav.classList.add('glass-navbar');
+      navBorder.style.opacity = '1';
+    } else {
+      nav.classList.remove('glass-navbar');
+      navBorder.style.opacity = '0';
+    }
+  });
+
+  // Mobile menu toggle
+  toggle?.addEventListener('click', () => {
+    isOpen = !isOpen;
+    if (isOpen) {
+      menu!.style.transform = 'translateX(0)';
+      gsap.to(lines[0], { rotation: 45, y: 5, duration: 0.3 });
+      gsap.to(lines[1], { opacity: 0, duration: 0.2 });
+      gsap.to(lines[2], { rotation: -45, y: -5, duration: 0.3 });
+      mobileLinks.forEach((link, i) => {
+        gsap.to(link, { opacity: 1, y: 0, delay: 0.1 + i * 0.06, duration: 0.4, ease: 'power3.out' });
+      });
+    } else {
+      menu!.style.transform = 'translateX(100%)';
+      gsap.to(lines[0], { rotation: 0, y: 0, duration: 0.3 });
+      gsap.to(lines[1], { opacity: 1, duration: 0.2 });
+      gsap.to(lines[2], { rotation: 0, y: 0, duration: 0.3 });
+      mobileLinks.forEach((link) => {
+        gsap.set(link, { opacity: 0, y: 20 });
+      });
+    }
+  });
+
+  gsap.set(mobileLinks, { opacity: 0, y: 20 });
+</script>

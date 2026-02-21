@@ -1,0 +1,168 @@
+---
+/* Differentiators section - futuristic dark theme */
+
+const traditionalItems = [
+  'Plantillas pre-hechas',
+  'Solo entrega, sin estrategia',
+  'Sin escalabilidad',
+];
+
+const codeOpenItems = [
+  'Arquitectura personalizada',
+  'Integración IA + pensamiento de negocio',
+  'Diseñado para escalar',
+];
+
+const diffCards = [
+  {
+    title: 'Arquitectura Personalizada',
+    description: 'No usamos plantillas. Cada sistema se diseña desde cero para tu operación específica.',
+    accent: '#00E5FF',
+    icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3H21m-3.75 3H21" /></svg>`,
+  },
+  {
+    title: 'Integración IA Nativa',
+    description: 'No es un add-on. La inteligencia artificial está en el ADN de cada solución que construimos.',
+    accent: '#7C5CFC',
+    icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" /></svg>`,
+  },
+  {
+    title: 'Pensamiento de Negocio',
+    description: 'No solo programamos. Entendemos tu modelo de negocio y optimizamos cada proceso.',
+    accent: '#FF6B35',
+    icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6" /></svg>`,
+  },
+  {
+    title: 'Enfoque en Escalabilidad',
+    description: 'Diseñamos para el futuro. Tu sistema crece cuando tu negocio crece, sin rehacer todo.',
+    accent: '#22D46B',
+    icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" /></svg>`,
+  },
+];
+---
+
+<section class="py-24 md:py-32 px-6 md:px-20" id="differentiators">
+  <div class="max-w-[1440px] mx-auto flex flex-col items-center gap-16">
+
+    <!-- ── Header ── -->
+    <div class="flex flex-col items-center gap-5 text-center">
+      <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#00E5FF]/20 bg-[#00E5FF]/5 text-sm font-medium text-[#00E5FF] font-body">
+        <span class="led led-neon"></span>
+        Lo que nos hace diferentes
+      </span>
+      <h2 class="font-display font-bold text-3xl md:text-[44px] leading-tight text-[#E8ECF4]">
+        No somos una agencia más
+      </h2>
+    </div>
+
+    <!-- ── Asymmetric comparison layout ── -->
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-6 w-full max-w-4xl">
+
+      <!-- Left: Agencia tradicional (~40%) -->
+      <div class="comparison-card md:col-span-2 p-6 rounded-2xl border border-[#1E2A4A] bg-[#0C1022]">
+        <h4 class="font-display font-bold text-[#6B7A99] mb-5 text-lg">
+          Agencia tradicional
+        </h4>
+        <ul class="flex flex-col gap-4">
+          {traditionalItems.map((item) => (
+            <li class="flex items-start gap-3 text-sm text-[#6B7A99] font-body">
+              <svg class="w-4 h-4 mt-0.5 text-red-500/70 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Right: Code Open (~60%) -->
+      <div
+        class="comparison-card md:col-span-3 p-6 rounded-2xl border border-[#00E5FF]/25 bg-[#0C1022] relative overflow-hidden"
+        style="box-shadow: 0 0 30px rgba(0,229,255,0.06), inset 0 1px 0 rgba(0,229,255,0.1);"
+      >
+        <!-- Subtle neon glow in top corner -->
+        <div class="absolute top-0 right-0 w-40 h-40 bg-[#00E5FF]/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <h4 class="relative font-display font-bold text-[#E8ECF4] mb-5 text-lg flex items-center gap-2">
+          Code Open
+          <span class="led led-neon"></span>
+        </h4>
+        <ul class="relative flex flex-col gap-4">
+          {codeOpenItems.map((item) => (
+            <li class="flex items-start gap-3 text-sm text-[#E8ECF4] font-body">
+              <svg class="w-4 h-4 mt-0.5 text-[#22D46B] flex-shrink-0 morph-check" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+              </svg>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <!-- ── Differentiator cards ── -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 w-full">
+      {diffCards.map((card) => (
+        <div class="diff-card glass-card p-6 flex flex-col gap-4 rounded-2xl">
+          <!-- Icon -->
+          <div
+            class="w-14 h-14 rounded-2xl flex items-center justify-center"
+            style={`background: ${card.accent}12; color: ${card.accent};`}
+            set:html={card.icon}
+          />
+          <!-- Title -->
+          <h3 class="font-display font-bold text-lg text-[#E8ECF4]">
+            {card.title}
+          </h3>
+          <!-- Description -->
+          <p class="text-[#6B7A99] text-sm leading-relaxed font-body">
+            {card.description}
+          </p>
+          <!-- Accent bar -->
+          <div
+            class="w-8 h-[2px] rounded-full mt-auto"
+            style={`background: ${card.accent};`}
+          ></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap, ScrollTrigger } from '../../animations/gsap-init';
+
+  /* Comparison cards stagger in */
+  gsap.set('.comparison-card', { opacity: 0, y: 40 });
+  gsap.to('.comparison-card', {
+    opacity: 1,
+    y: 0,
+    scrollTrigger: { trigger: '#differentiators', start: 'top 80%', toggleActions: 'play none none none' },
+    stagger: 0.25,
+    duration: 0.8,
+    ease: 'power3.out',
+  });
+
+  /* Green checks bounce in with back easing */
+  gsap.set('.morph-check', { opacity: 0, scale: 0 });
+  gsap.to('.morph-check', {
+    opacity: 1,
+    scale: 1,
+    scrollTrigger: { trigger: '#differentiators', start: 'top 75%', toggleActions: 'play none none none' },
+    stagger: 0.15,
+    duration: 0.6,
+    delay: 0.6,
+    ease: 'back.out(2)',
+  });
+
+  /* Differentiator cards stagger */
+  gsap.set('.diff-card', { opacity: 0, y: 50 });
+  gsap.to('.diff-card', {
+    opacity: 1,
+    y: 0,
+    scrollTrigger: { trigger: '#differentiators', start: 'top 85%', toggleActions: 'play none none none' },
+    stagger: 0.12,
+    duration: 0.8,
+    ease: 'power3.out',
+  });
+</script>

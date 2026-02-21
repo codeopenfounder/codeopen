@@ -1,0 +1,50 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  buttonText: string;
+  buttonHref: string;
+}
+
+const { title, subtitle, buttonText, buttonHref } = Astro.props;
+---
+
+<section
+  class="section-cta relative w-full py-20 px-20 flex flex-col items-center gap-6"
+  style="background: linear-gradient(135deg, #2563EB, #8B5CF6);"
+>
+  <h2 class="section-cta-content font-display font-bold text-3xl md:text-[40px] md:leading-[1.15] text-white text-center max-w-[600px]">
+    {title}
+  </h2>
+
+  {subtitle && (
+    <p class="section-cta-content font-body text-lg text-white/80 text-center max-w-xl">
+      {subtitle}
+    </p>
+  )}
+
+  <a
+    href={buttonHref}
+    class="section-cta-content inline-block rounded-xl bg-white px-8 py-4 font-semibold text-[#0A0A0F] hover:scale-105 transition-transform duration-300"
+  >
+    {buttonText}
+  </a>
+</section>
+
+<script>
+  import { gsap, ScrollTrigger } from '../../animations/gsap-init';
+
+  gsap.set('.section-cta-content', { opacity: 0, y: 30 });
+  gsap.to('.section-cta-content', {
+    opacity: 1,
+    y: 0,
+    duration: 0.8,
+    ease: 'power3.out',
+    stagger: 0.12,
+    scrollTrigger: {
+      trigger: '.section-cta',
+      start: 'top 80%',
+      once: true,
+    },
+  });
+</script>

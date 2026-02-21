@@ -1,0 +1,196 @@
+---
+---
+
+<section id="contact-body" class="w-full px-6 md:px-20 pb-20">
+  <div class="flex flex-col lg:flex-row gap-10 lg:gap-[60px] max-w-7xl mx-auto">
+
+    <!-- Left column: Form card -->
+    <div class="contact-form-card flex-1 bg-[#12121A] border border-[#1E293B] rounded-2xl p-8 md:p-10">
+      <h2 class="font-display font-semibold text-2xl text-text mb-6">Envíanos un mensaje</h2>
+
+      <form class="flex flex-col gap-6" id="contact-form">
+        <!-- Row 1: Nombre + Email -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex flex-col gap-2">
+            <label for="nombre" class="font-body text-text-dim text-sm">Nombre</label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              placeholder="Tu nombre"
+              class="bg-[#0A0A0F] border border-[#1E293B] rounded-lg px-4 py-3 text-text font-body text-sm placeholder:text-[#475569] focus:border-[#2563EB] focus:outline-none transition"
+              required
+            />
+          </div>
+          <div class="flex flex-col gap-2">
+            <label for="email" class="font-body text-text-dim text-sm">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="tu@email.com"
+              class="bg-[#0A0A0F] border border-[#1E293B] rounded-lg px-4 py-3 text-text font-body text-sm placeholder:text-[#475569] focus:border-[#2563EB] focus:outline-none transition"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- Row 2: Empresa -->
+        <div class="flex flex-col gap-2">
+          <label for="empresa" class="font-body text-text-dim text-sm">Empresa</label>
+          <input
+            type="text"
+            id="empresa"
+            name="empresa"
+            placeholder="Tu empresa"
+            class="bg-[#0A0A0F] border border-[#1E293B] rounded-lg px-4 py-3 text-text font-body text-sm placeholder:text-[#475569] focus:border-[#2563EB] focus:outline-none transition"
+          />
+        </div>
+
+        <!-- Row 3: Mensaje -->
+        <div class="flex flex-col gap-2">
+          <label for="mensaje" class="font-body text-text-dim text-sm">Mensaje</label>
+          <textarea
+            id="mensaje"
+            name="mensaje"
+            rows="4"
+            placeholder="Cuéntanos sobre tu proyecto..."
+            class="bg-[#0A0A0F] border border-[#1E293B] rounded-lg px-4 py-3 text-text font-body text-sm placeholder:text-[#475569] focus:border-[#2563EB] focus:outline-none transition resize-none"
+            required
+          ></textarea>
+        </div>
+
+        <!-- Submit button -->
+        <button
+          type="submit"
+          class="w-full h-12 rounded-xl font-semibold text-white flex items-center justify-center gap-2 transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(37,99,235,0.3)] cursor-pointer"
+          style="background: linear-gradient(135deg, #2563EB, #8B5CF6);"
+        >
+          Enviar mensaje
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <!-- Right column: Info + Map -->
+    <div class="contact-info-col flex flex-col gap-8 w-full lg:w-[420px] lg:flex-shrink-0">
+
+      <!-- Info card -->
+      <div class="bg-[#12121A] border border-[#1E293B] rounded-2xl p-8">
+        <h3 class="font-display font-semibold text-lg text-text mb-6">Información de contacto</h3>
+
+        <div class="flex flex-col gap-5">
+          <!-- Email -->
+          <a href="mailto:hola@codeopen.pe" class="group flex items-center gap-4">
+            <div class="w-10 h-10 rounded-[10px] bg-[#2563EB15] flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-[#2563EB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-body text-text-dim text-xs">Email</span>
+              <span class="font-body text-text text-sm group-hover:text-neon transition-colors">hola@codeopen.pe</span>
+            </div>
+          </a>
+
+          <!-- WhatsApp -->
+          <a href="https://wa.me/51999888777" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4">
+            <div class="w-10 h-10 rounded-[10px] bg-[#8B5CF615] flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-[#8B5CF6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-body text-text-dim text-xs">WhatsApp</span>
+              <span class="font-body text-text text-sm group-hover:text-neon transition-colors">+51 999 888 777</span>
+            </div>
+          </a>
+
+          <!-- Location -->
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-[10px] bg-[#06B6D415] flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-[#06B6D4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-body text-text-dim text-xs">Ubicación</span>
+              <span class="font-body text-text text-sm">Lima, Perú (Remoto)</span>
+            </div>
+          </div>
+
+          <!-- Hours -->
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-[10px] bg-[#2563EB15] flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-[#2563EB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-body text-text-dim text-xs">Horario</span>
+              <span class="font-body text-text text-sm">Lun - Vie: 9am - 6pm</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map placeholder -->
+      <div class="rounded-2xl h-[220px] border border-[#1E293B] flex items-center justify-center" style="background: linear-gradient(180deg, #1E293B, #12121A);">
+        <svg class="w-10 h-10 text-edge opacity-30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap, ScrollTrigger } from '../../animations/gsap-init';
+
+  document.addEventListener('astro:page-load', () => {
+    const section = document.querySelector('#contact-body');
+    if (!section) return;
+
+    const formCard = section.querySelector('.contact-form-card');
+    const infoCol = section.querySelector('.contact-info-col');
+
+    if (formCard) {
+      gsap.from(formCard, {
+        x: -60,
+        opacity: 0,
+        duration: 0.9,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 80%',
+          once: true,
+        },
+      });
+    }
+
+    if (infoCol) {
+      gsap.from(infoCol, {
+        x: 60,
+        opacity: 0,
+        duration: 0.9,
+        ease: 'power3.out',
+        delay: 0.15,
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 80%',
+          once: true,
+        },
+      });
+    }
+  });
+</script>

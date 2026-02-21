@@ -1,0 +1,23 @@
+---
+interface Props {
+  color?: 'neon' | 'electric' | 'warm' | 'signal';
+  size?: number;
+  class?: string;
+}
+
+const { color = 'neon', size = 200, class: className = '' } = Astro.props;
+
+const colorMap = {
+  neon: { from: 'rgba(0, 229, 255, 0.12)', to: 'rgba(0, 229, 255, 0)' },
+  electric: { from: 'rgba(124, 92, 252, 0.1)', to: 'rgba(124, 92, 252, 0)' },
+  warm: { from: 'rgba(255, 107, 53, 0.1)', to: 'rgba(255, 107, 53, 0)' },
+  signal: { from: 'rgba(34, 212, 107, 0.08)', to: 'rgba(34, 212, 107, 0)' },
+};
+
+const c = colorMap[color];
+---
+
+<div
+  class:list={['absolute rounded-full pointer-events-none', className]}
+  style={`width: ${size}px; height: ${size}px; background: radial-gradient(circle, ${c.from}, ${c.to}); animation: glow-pulse 4s ease-in-out infinite;`}
+/>

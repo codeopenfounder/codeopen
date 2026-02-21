@@ -1,0 +1,392 @@
+---
+const painPoints = [
+  { text: 'Tu negocio crece pero tus herramientas no escalan' },
+  { text: 'Procesos manuales que consumen tiempo y generan errores' },
+  { text: 'Datos dispersos sin una visión clara del negocio' },
+  { text: 'Soluciones genéricas que no se adaptan a tu operación' },
+];
+---
+
+<section
+  class="relative py-24 md:py-32 px-6 md:px-20 overflow-hidden"
+  id="problem-solution"
+>
+  <div class="max-w-[1440px] mx-auto flex flex-col md:flex-row items-start gap-16 md:gap-20">
+
+    <!-- ============================
+         Left — Problem text
+         ============================ -->
+    <div class="flex-1 flex flex-col gap-8">
+      <h2
+        class="section-title font-display font-bold text-3xl md:text-[44px] leading-[1.15] text-text"
+      >
+        Tu negocio crece.<br />Tus herramientas no.
+      </h2>
+
+      <p class="text-text-dim text-base md:text-lg leading-relaxed max-w-md">
+        Si algo de esto te suena familiar, es momento de actuar.
+      </p>
+
+      <div class="flex flex-col gap-5">
+        {painPoints.map((point, i) => (
+          <div
+            class="pain-point glass-card flex items-start gap-4 p-5 rounded-2xl group"
+            data-index={i}
+          >
+            {/* Warning icon SVG + danger pulse ring */}
+            <span class="relative flex-shrink-0 mt-0.5">
+              {/* Pulse ring */}
+              <span class="absolute inset-0 rounded-full bg-danger/20 animate-[danger-pulse_2s_ease-in-out_infinite]"></span>
+              <svg
+                class="relative w-6 h-6 text-danger"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+                <line x1="12" y1="9" x2="12" y2="13" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+            </span>
+            <p class="text-text-dim text-sm md:text-base group-hover:text-text transition-colors duration-300">
+              {point.text}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- ============================
+         Right — SVG assembly diagram
+         ============================ -->
+    <div
+      class="flex-shrink-0 w-full md:w-[520px] h-[460px] relative"
+      id="solution-visual"
+    >
+      <svg
+        viewBox="0 0 520 460"
+        fill="none"
+        class="w-full h-full"
+        id="assembly-svg"
+      >
+        <defs>
+          {/* Neon gradient for active blocks */}
+          <linearGradient id="grad-neon" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#00E5FF" stop-opacity="0.08" />
+          </linearGradient>
+
+          {/* Electric gradient */}
+          <linearGradient id="grad-electric" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#7C5CFC" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#7C5CFC" stop-opacity="0.08" />
+          </linearGradient>
+
+          {/* Signal gradient */}
+          <linearGradient id="grad-signal" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#22D46B" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#22D46B" stop-opacity="0.08" />
+          </linearGradient>
+
+          {/* Warm gradient */}
+          <linearGradient id="grad-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FF6B35" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#FF6B35" stop-opacity="0.08" />
+          </linearGradient>
+
+          {/* Dim fill for inactive state */}
+          <linearGradient id="grad-dim" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1E2A4A" stop-opacity="0.2" />
+            <stop offset="100%" stop-color="#1E2A4A" stop-opacity="0.05" />
+          </linearGradient>
+
+          {/* Glow filters */}
+          <filter id="glow-neon" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="6" result="blur" />
+            <feFlood flood-color="#00E5FF" flood-opacity="0.4" result="color" />
+            <feComposite in="color" in2="blur" operator="in" result="glow" />
+            <feMerge>
+              <feMergeNode in="glow" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id="glow-electric" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="6" result="blur" />
+            <feFlood flood-color="#7C5CFC" flood-opacity="0.4" result="color" />
+            <feComposite in="color" in2="blur" operator="in" result="glow" />
+            <feMerge>
+              <feMergeNode in="glow" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id="glow-signal" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="6" result="blur" />
+            <feFlood flood-color="#22D46B" flood-opacity="0.4" result="color" />
+            <feComposite in="color" in2="blur" operator="in" result="glow" />
+            <feMerge>
+              <feMergeNode in="glow" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id="glow-warm" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="6" result="blur" />
+            <feFlood flood-color="#FF6B35" flood-opacity="0.4" result="color" />
+            <feComposite in="color" in2="blur" operator="in" result="glow" />
+            <feMerge>
+              <feMergeNode in="glow" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        {/* Subtle background grid */}
+        <g opacity="0.06">
+          {Array.from({ length: 14 }).map((_, i) => (
+            <line x1={i * 40} y1="0" x2={i * 40} y2="460" stroke="#1E2A4A" stroke-width="0.5" />
+          ))}
+          {Array.from({ length: 12 }).map((_, i) => (
+            <line x1="0" y1={i * 40} x2="520" y2={i * 40} stroke="#1E2A4A" stroke-width="0.5" />
+          ))}
+        </g>
+
+        {/* ── Block 1: Arquitectura (top-left) ── */}
+        <g class="assembly-block" id="block-arch" data-active-fill="url(#grad-neon)" data-glow="glow-neon">
+          <rect x="30" y="40" width="190" height="130" rx="16"
+            fill="url(#grad-dim)" stroke="#1E2A4A" stroke-opacity="0.4" stroke-width="1" />
+          <text x="125" y="98" text-anchor="middle" fill="#6B7A99"
+            font-size="13" font-family="Space Grotesk, sans-serif" font-weight="700"
+            class="block-label" data-active-color="#00E5FF">Arquitectura</text>
+          <text x="125" y="118" text-anchor="middle" fill="#6B7A99"
+            font-size="10" font-family="Outfit, sans-serif" opacity="0.5"
+            class="block-sub">Sistema a medida</text>
+        </g>
+
+        {/* ── Block 2: Integración (center-right) ── */}
+        <g class="assembly-block" id="block-integ" data-active-fill="url(#grad-electric)" data-glow="glow-electric">
+          <rect x="270" y="60" width="210" height="140" rx="16"
+            fill="url(#grad-dim)" stroke="#1E2A4A" stroke-opacity="0.4" stroke-width="1" />
+          <text x="375" y="125" text-anchor="middle" fill="#6B7A99"
+            font-size="13" font-family="Space Grotesk, sans-serif" font-weight="700"
+            class="block-label" data-active-color="#7C5CFC">Integración</text>
+          <text x="375" y="145" text-anchor="middle" fill="#6B7A99"
+            font-size="10" font-family="Outfit, sans-serif" opacity="0.5"
+            class="block-sub">Todo conectado</text>
+        </g>
+
+        {/* ── Block 3: Escalamiento (bottom-left) ── */}
+        <g class="assembly-block" id="block-scale" data-active-fill="url(#grad-signal)" data-glow="glow-signal">
+          <rect x="50" y="230" width="180" height="130" rx="16"
+            fill="url(#grad-dim)" stroke="#1E2A4A" stroke-opacity="0.4" stroke-width="1" />
+          <text x="140" y="290" text-anchor="middle" fill="#6B7A99"
+            font-size="13" font-family="Space Grotesk, sans-serif" font-weight="700"
+            class="block-label" data-active-color="#22D46B">Escalamiento</text>
+          <text x="140" y="310" text-anchor="middle" fill="#6B7A99"
+            font-size="10" font-family="Outfit, sans-serif" opacity="0.5"
+            class="block-sub">Crece sin límites</text>
+        </g>
+
+        {/* ── Block 4: Automatización (bottom-right) ── */}
+        <g class="assembly-block" id="block-auto" data-active-fill="url(#grad-warm)" data-glow="glow-warm">
+          <rect x="280" y="260" width="200" height="130" rx="16"
+            fill="url(#grad-dim)" stroke="#1E2A4A" stroke-opacity="0.4" stroke-width="1" />
+          <text x="380" y="320" text-anchor="middle" fill="#6B7A99"
+            font-size="13" font-family="Space Grotesk, sans-serif" font-weight="700"
+            class="block-label" data-active-color="#FF6B35">Automatización</text>
+          <text x="380" y="340" text-anchor="middle" fill="#6B7A99"
+            font-size="10" font-family="Outfit, sans-serif" opacity="0.5"
+            class="block-sub">Flujos inteligentes</text>
+        </g>
+
+        {/* ── Connector lines (drawn with GSAP DrawSVG) ── */}
+        {/* Arch → Integ */}
+        <path class="connector-line" id="conn-1"
+          d="M220 105 C245 105, 250 130, 270 130"
+          stroke="#1E2A4A" stroke-width="2" fill="none" stroke-linecap="round" />
+        {/* Arch → Scale */}
+        <path class="connector-line" id="conn-2"
+          d="M125 170 C125 200, 140 210, 140 230"
+          stroke="#1E2A4A" stroke-width="2" fill="none" stroke-linecap="round" />
+        {/* Integ → Auto */}
+        <path class="connector-line" id="conn-3"
+          d="M375 200 C375 230, 380 240, 380 260"
+          stroke="#1E2A4A" stroke-width="2" fill="none" stroke-linecap="round" />
+        {/* Scale → Auto */}
+        <path class="connector-line" id="conn-4"
+          d="M230 295 C255 295, 260 325, 280 325"
+          stroke="#1E2A4A" stroke-width="2" fill="none" stroke-linecap="round" />
+
+        {/* Central ambient glow */}
+        <circle cx="260" cy="230" r="140" fill="url(#grad-neon)" opacity="0.06" />
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Danger pulse animation for warning icons */
+  @keyframes danger-pulse {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 0.4;
+    }
+    50% {
+      transform: scale(1.8);
+      opacity: 0;
+    }
+  }
+
+  /* Assembly blocks start dim */
+  .assembly-block rect {
+    transition: filter 0.6s ease;
+  }
+
+  .assembly-block.is-active rect {
+    filter: url(#glow-neon);
+  }
+
+  /* Connector lines start hidden (DrawSVG sets stroke-dasharray) */
+  .connector-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+</style>
+
+<script>
+  import { gsap, ScrollTrigger, DrawSVGPlugin } from '../../animations/gsap-init';
+
+  /* =============================================
+     Scroll-scrub master timeline
+     ============================================= */
+  const section = document.getElementById('problem-solution');
+  const visual  = document.getElementById('solution-visual');
+
+  if (section && visual) {
+    /* ---- Block activation data ---- */
+    const blocks = [
+      {
+        group:  '#block-arch',
+        fill:   'url(#grad-neon)',
+        stroke: '#00E5FF',
+        labelColor: '#00E5FF',
+        glow:   'glow-neon',
+      },
+      {
+        group:  '#block-integ',
+        fill:   'url(#grad-electric)',
+        stroke: '#7C5CFC',
+        labelColor: '#7C5CFC',
+        glow:   'glow-electric',
+      },
+      {
+        group:  '#block-scale',
+        fill:   'url(#grad-signal)',
+        stroke: '#22D46B',
+        labelColor: '#22D46B',
+        glow:   'glow-signal',
+      },
+      {
+        group:  '#block-auto',
+        fill:   'url(#grad-warm)',
+        stroke: '#FF6B35',
+        labelColor: '#FF6B35',
+        glow:   'glow-warm',
+      },
+    ];
+
+    const connectors = ['#conn-1', '#conn-2', '#conn-3', '#conn-4'];
+
+    /* Build main scrub timeline */
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: section,
+        start: 'top 60%',
+        end: 'bottom 40%',
+        scrub: 1,
+      },
+    });
+
+    /* Activate each block sequentially across the scroll range */
+    blocks.forEach((b, i) => {
+      const rect  = document.querySelector(`${b.group} rect`) as SVGRectElement | null;
+      const label = document.querySelector(`${b.group} .block-label`) as SVGTextElement | null;
+      const sub   = document.querySelector(`${b.group} .block-sub`) as SVGTextElement | null;
+
+      if (rect) {
+        /* Transition rect from dim to active gradient + colored stroke */
+        tl.to(rect, {
+          attr: { fill: b.fill, stroke: b.stroke, 'stroke-opacity': '0.8' },
+          duration: 0.2,
+          ease: 'power2.inOut',
+        }, i * 0.22);
+
+        /* Apply glow filter */
+        tl.to(rect, {
+          attr: { filter: `url(#${b.glow})` },
+          duration: 0.01,
+        }, i * 0.22 + 0.1);
+      }
+
+      if (label) {
+        tl.to(label, {
+          attr: { fill: b.labelColor },
+          duration: 0.15,
+        }, i * 0.22 + 0.05);
+      }
+
+      if (sub) {
+        tl.to(sub, {
+          attr: { fill: '#E8ECF4', opacity: '0.7' },
+          duration: 0.15,
+        }, i * 0.22 + 0.05);
+      }
+    });
+
+    /* Draw connector lines with DrawSVG */
+    connectors.forEach((sel, i) => {
+      tl.fromTo(sel, { drawSVG: '0%' }, {
+        drawSVG: '100%',
+        duration: 0.18,
+        ease: 'power2.inOut',
+      }, i * 0.22 + 0.12);
+
+      /* Color the connector once drawn */
+      tl.to(sel, {
+        stroke: '#00E5FF',
+        'stroke-opacity': 0.6,
+        duration: 0.1,
+      }, i * 0.22 + 0.18);
+    });
+
+    /* ---- Pain points stagger in ---- */
+    gsap.set('.pain-point', { opacity: 0, x: -40 });
+    gsap.to('.pain-point', {
+      opacity: 1,
+      x: 0,
+      scrollTrigger: {
+        trigger: section,
+        start: 'top 80%',
+        toggleActions: 'play none none none',
+      },
+      stagger: 0.15,
+      duration: 0.6,
+      ease: 'power3.out',
+    });
+
+    /* ---- Section title ---- */
+    gsap.set('#problem-solution .section-title', { opacity: 0, y: 30 });
+    gsap.to('#problem-solution .section-title', {
+      opacity: 1,
+      y: 0,
+      scrollTrigger: {
+        trigger: section,
+        start: 'top 85%',
+        toggleActions: 'play none none none',
+      },
+      duration: 0.8,
+      ease: 'power3.out',
+    });
+  }
+</script>

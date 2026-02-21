@@ -22,3 +22,18 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# screenshots and temp files
+*.png
+*.jpeg
+*.jpg
+!public/**
+!src/**
+
+# playwright
+.playwright-mcp/
+
+# claude
+.claude/
+.agents/
+skills-lock.json

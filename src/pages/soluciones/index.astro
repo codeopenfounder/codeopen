@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import Navbar from '../../components/layout/Navbar.astro';
+import Footer from '../../components/layout/Footer.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import SolutionsGrid from '../../components/sections/SolutionsGrid.astro';
+import SectionCTA from '../../components/sections/SectionCTA.astro';
+---
+
+<BaseLayout title="Soluciones — Code Open" description="Soluciones digitales para cada reto de tu negocio.">
+  <Navbar currentPage="soluciones" />
+  <main>
+    <PageHero
+      badge="Soluciones"
+      title="Soluciones para cada reto"
+      subtitle="Desde sitios web hasta inteligencia artificial, tenemos la solución que tu negocio necesita."
+    />
+    <SolutionsGrid />
+    <SectionCTA
+      title="¿No sabes qué necesitas?"
+      subtitle="Cuéntanos tu reto y te recomendamos la mejor solución."
+      buttonText="Hablar con un experto"
+      buttonHref="/contacto"
+    />
+  </main>
+  <Footer />
+</BaseLayout>

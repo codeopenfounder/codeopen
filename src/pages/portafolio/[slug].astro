@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import Navbar from '../../components/layout/Navbar.astro';
+import Footer from '../../components/layout/Footer.astro';
+import Breadcrumb from '../../components/ui/Breadcrumb.astro';
+import { projects } from '../../lib/data/projects';
+import type { Project } from '../../lib/data/projects';
+
+export function getStaticPaths() {
+  return projects.map((p) => ({
+    params: { slug: p.slug },
+    props: { project: p },
+  }));
+}
+
+const { project } = Astro.props as { project: Project };
+const currentIndex = projects.findIndex((p) => p.slug === project.slug);
+const prevProject = currentIndex > 0 ? projects[currentIndex - 1] : null;
+const nextProject = currentIndex < projects.length - 1 ? projects[currentIndex + 1] : null;
+---
+
+<BaseLayout title={`${project.title} — Code Open`} description={project.description}>
+  <Navbar currentPage="proyectos" />
+  <main>
+    <Breadcrumb items={[
+      { label: 'Portafolio', href: '/portafolio' },
+      { label: project.title },
+    ]} />
+
+    <!-- Case Hero -->
+    <section class="px-6 md:px-20 py-12">
+      <div class="max-w-4xl">
+        <div class="flex flex-wrap gap-2 mb-4">
+          {project.tags.map((tag) => (
+            <span class:list={['text-xs font-medium px-3 py-1 rounded-full', project.tagColor]}>{tag}</span>
+          ))}
+        </div>
+        <h1 class="font-display font-bold text-4xl md:text-[52px] leading-[1.1] text-text">{project.title}</h1>
+      </div>
+    </section>
+
+    <!-- Hero Image -->
+    <div class:list={['h-[300px] md:h-[400px] mx-6 md:mx-20 rounded-2xl bg-gradient-to-br mb-16', project.gradient]} />
+
+    <!-- Case Body -->
+    <section class="px-6 md:px-20 pb-16">
+      <div class="flex flex-col md:flex-row gap-16 max-w-6xl mx-auto">
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col gap-12">
+          <div>
+            <h2 class="font-display font-bold text-2xl text-text mb-4">El reto</h2>
+            <p class="font-body text-text-dim leading-relaxed">{project.challenge}</p>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-2xl text-text mb-4">La solución</h2>
+            <p class="font-body text-text-dim leading-relaxed">{project.solution}</p>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="w-full md:w-[300px] flex-shrink-0">
+          <div class="bg-[#12121A] border border-[#1E293B] rounded-2xl p-6 flex flex-col gap-5 sticky top-24">
+            <div>
+              <span class="text-text-dim text-xs uppercase tracking-wider font-body">Cliente</span>
+              <p class="font-display font-bold text-text text-sm mt-1">{project.client}</p>
+            </div>
+            <div>
+              <span class="text-text-dim text-xs uppercase tracking-wider font-body">Duración</span>
+              <p class="font-display font-bold text-text text-sm mt-1">{project.duration}</p>
+            </div>
+            <div>
+              <span class="text-text-dim text-xs uppercase tracking-wider font-body">Equipo</span>
+              <p class="font-display font-bold text-text text-sm mt-1">{project.team}</p>
+            </div>
+            <div>
+              <span class="text-text-dim text-xs uppercase tracking-wider font-body">Tech Stack</span>
+              <div class="flex flex-wrap gap-2 mt-2">
+                {project.techStack.map((tech) => (
+                  <span class="text-xs bg-surface-2 border border-edge rounded-full px-3 py-1 text-neon font-body">{tech}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="px-6 md:px-20 py-16 bg-[#0A0A0F]" id="case-results">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="font-display font-bold text-3xl text-text mb-12">Resultados</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          {project.metrics.map((m) => (
+            <div class="bg-[#12121A] border border-[#1E293B] rounded-2xl p-6 text-center">
+              <span class="font-display font-extrabold text-3xl gradient-text-neon block">{m.value}</span>
+              <span class="font-body text-text-dim text-sm mt-2 block">{m.label}</span>
+            </div>
+          ))}
+        </div>
+        <!-- Testimonial -->
+        <div class="bg-surface border border-edge rounded-2xl p-8 text-left">
+          <p class="font-body italic text-text/90 text-base leading-relaxed mb-4">"{project.testimonial.quote}"</p>
+          <div>
+            <p class="font-display font-bold text-text text-sm">{project.testimonial.author}</p>
+            <p class="font-body text-text-dim text-xs">{project.testimonial.role}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Navigation -->
+    <nav class="px-6 md:px-20 py-8 border-t border-edge">
+      <div class="flex justify-between max-w-6xl mx-auto">
+        {prevProject ? (
+          <a href={`/portafolio/${prevProject.slug}`} class="flex items-center gap-2 text-text-dim hover:text-neon transition-colors font-body text-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+            {prevProject.title}
+          </a>
+        ) : <div />}
+        {nextProject ? (
+          <a href={`/portafolio/${nextProject.slug}`} class="flex items-center gap-2 text-text-dim hover:text-neon transition-colors font-body text-sm">
+            {nextProject.title}
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+          </a>
+        ) : <div />}
+      </div>
+    </nav>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<script>
+  import { gsap, ScrollTrigger } from '../../animations/gsap-init';
+
+  gsap.set('#case-results .grid > div', { opacity: 0, y: 30 });
+  gsap.to('#case-results .grid > div', {
+    opacity: 1, y: 0,
+    scrollTrigger: { trigger: '#case-results', start: 'top 80%', toggleActions: 'play none none none' },
+    stagger: 0.15, duration: 0.7, ease: 'power3.out',
+  });
+</script>

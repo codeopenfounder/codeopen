@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import Navbar from '../../components/layout/Navbar.astro';
+import Footer from '../../components/layout/Footer.astro';
+import Breadcrumb from '../../components/ui/Breadcrumb.astro';
+import { blogPosts } from '../../lib/data/blog-posts';
+import type { BlogPost } from '../../lib/data/blog-posts';
+
+export function getStaticPaths() {
+  return blogPosts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props as { post: BlogPost };
+---
+
+<BaseLayout title={`${post.title} — Code Open Blog`} description={post.excerpt}>
+  <Navbar currentPage="blog" />
+  <main>
+    <Breadcrumb items={[
+      { label: 'Blog', href: '/blog' },
+      { label: post.title },
+    ]} />
+
+    <!-- Post Hero -->
+    <section class="px-6 md:px-20 py-8 max-w-4xl mx-auto text-center">
+      <span class="inline-block text-xs font-medium px-3 py-1 rounded-full bg-[#2563EB]/10 text-[#2563EB] font-body mb-4">{post.category}</span>
+      <h1 class="font-display font-bold text-3xl md:text-[44px] leading-tight text-text mb-6">{post.title}</h1>
+      <div class="flex items-center justify-center gap-6 text-text-dim text-sm font-body">
+        <span>{post.date}</span>
+        <span>{post.readTime}</span>
+        <span>Por {post.author}</span>
+      </div>
+    </section>
+
+    <!-- Hero Image -->
+    <div class:list={['h-[300px] md:h-[400px] mx-6 md:mx-20 max-w-4xl lg:mx-auto rounded-2xl bg-gradient-to-br mb-12', post.gradient]} />
+
+    <!-- Post Body -->
+    <article class="px-6 md:px-20 pb-20 max-w-3xl mx-auto">
+      <div class="prose-custom font-body text-text-dim leading-relaxed space-y-6 [&_h2]:font-display [&_h2]:font-bold [&_h2]:text-2xl [&_h2]:text-text [&_h2]:mt-10 [&_h2]:mb-4 [&_h3]:font-display [&_h3]:font-bold [&_h3]:text-xl [&_h3]:text-text [&_h3]:mt-8 [&_h3]:mb-3 [&_p]:text-base" set:html={post.body} />
+    </article>
+
+    <!-- Back to blog -->
+    <div class="text-center pb-16">
+      <a href="/blog" class="inline-flex items-center gap-2 text-neon text-sm font-medium hover:gap-3 transition-all font-body">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+        Volver al blog
+      </a>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

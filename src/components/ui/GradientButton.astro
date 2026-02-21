@@ -1,0 +1,26 @@
+---
+interface Props {
+  href?: string;
+  size?: 'default' | 'large';
+  class?: string;
+}
+
+const { href = '#', size = 'default', class: className = '' } = Astro.props;
+
+const sizeClasses = {
+  default: 'px-6 py-3 text-sm',
+  large: 'px-8 py-4 text-base',
+};
+---
+
+<a
+  href={href}
+  class:list={[
+    'inline-flex items-center justify-center rounded-xl font-semibold text-white',
+    'gradient-primary glow-btn transition-all duration-300 hover:scale-105',
+    sizeClasses[size],
+    className,
+  ]}
+>
+  <slot />
+</a>

@@ -1,0 +1,85 @@
+---
+---
+
+<section id="final-cta" class="relative py-24 md:py-32 px-6 md:px-20 overflow-hidden">
+  <!-- Animated conic gradient background -->
+  <div class="absolute inset-0 gradient-conic-animated opacity-90"></div>
+
+  <!-- Dot pattern overlay -->
+  <div
+    class="absolute inset-0 opacity-10"
+    style="background-image: radial-gradient(circle, rgba(255,255,255,0.5) 1px, transparent 1px); background-size: 32px 32px;"
+  ></div>
+
+  <!-- Content -->
+  <div class="relative z-10 flex flex-col items-center justify-center text-center max-w-[700px] mx-auto">
+    <h2 class="cta-title font-display font-extrabold text-3xl md:text-5xl text-white leading-tight mb-6">
+      &iquest;Listo para construir algo extraordinario?
+    </h2>
+
+    <p class="text-white/80 text-lg mb-10 max-w-lg">
+      Hablemos de tu proyecto. Sin compromiso, sin letra chica &mdash; solo soluciones reales para tu negocio.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4 cta-buttons">
+      <!-- Primary button -->
+      <a
+        href="#contacto"
+        class="cta-btn inline-flex items-center justify-center bg-white text-void font-bold px-8 py-4 rounded-xl hover:scale-105 transition-transform duration-300"
+        style="box-shadow: 0 0 30px rgba(255,255,255,0.25), 0 4px 20px rgba(255,255,255,0.15);"
+      >
+        Agendar llamada
+      </a>
+
+      <!-- Secondary button -->
+      <a
+        href="#soluciones"
+        class="cta-btn inline-flex items-center justify-center border border-white/30 text-white px-8 py-4 rounded-xl hover:bg-white/10 transition-colors duration-300"
+      >
+        Ver soluciones
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap, ScrollTrigger } from '../../animations/gsap-init';
+
+  document.addEventListener('astro:page-load', () => {
+    const section = document.querySelector('#final-cta');
+    if (!section) return;
+
+    // Title reveal
+    const title = section.querySelector('.cta-title');
+    if (title) {
+      gsap.from(title, {
+        y: 40,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 75%',
+          once: true,
+        },
+      });
+    }
+
+    // Buttons stagger
+    const buttons = section.querySelectorAll('.cta-btn');
+    if (buttons.length) {
+      gsap.from(buttons, {
+        y: 30,
+        opacity: 0,
+        duration: 0.7,
+        ease: 'power3.out',
+        stagger: 0.15,
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 70%',
+          once: true,
+        },
+      });
+    }
+  });
+</script>
